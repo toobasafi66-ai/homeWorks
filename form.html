@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width= device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        box-sizing: border-box;
+    }
+    body{
+        
+        background-color: rgb(245, 242, 247);
+       
+        display:flex;
+        align-items: center;
+        justify-content: center;
+    }
+    form{
+       height: auto;
+        width: 400px; 
+         padding: 30px;
+         margin:40px;
+         background-color: rgb(145, 209, 209);
+         border-radius: 20px;
+          text-align: center;
+        
+    }
+  
+    label{
+        display: block;
+        margin-bottom:5px;
+        
+    }
+    input{
+        border-radius: 10px;
+        padding: 5px;
+        width: 80%;
+    }
+    .red{
+        color: red;
+    }
+    .green{
+        color: green;
+    }
+    button{
+        padding: 10px;
+        background-color: rgb(233, 237, 238);
+        border-radius: 10px;
+    }
+
+</style>
+<body>
+<form id="loginForm">
+    <h3>Login</h3>
+
+    <label id="name">NAme</label>
+    <input type="text" placeholder="type your nama" id="inputName">
+    <p id="errorName"></p>
+    
+    <label id="email">Email</label>
+    <input type="text" placeholder="type your email" id="inputEmail">
+    <p id="errorEmail"></p>
+    
+    <label id="password">Password</label>
+    <input type="password" placeholder="your password" id="inputPassword">
+    <p id="errorPassword"></p>
+       <button type="submit" >login</button>
+         <p id="successMsg"></p>
+
+
+    </form>
+<script>
+    const formLogin = document.getElementById("loginForm");
+    const nameInput = document.getElementById("inputName");
+    const errorName = document.getElementById("errorName");
+    const emailInput = document.getElementById("inputEmail");
+    const emailerror = document.getElementById("errorEmail");
+     const passwordInput = document.getElementById("inputPassword");
+      const errorPassword = document.getElementById("errorPassword");
+           const successMsg = document.getElementById("successMsg");
+
+
+    formLogin.addEventListener("submit", function(event){
+        event.preventDefault();
+        const nameValue = nameInput.value.trim();
+        const emailValue = emailInput.value.trim();
+        const passwordValue = passwordInput.value.trim();
+
+
+        errorName.textContent = ""
+        emailerror.textContent = ""
+        errorPassword.textContent = ""
+        successMsg.textContent=""
+            
+       let isValid = true;
+
+        if(nameValue.length <3 || nameValue === ""){
+            errorName.textContent = "please write your name and there should be at least 3 letters!";
+            isValid = false;
+            errorName.classList = "red"
+        };
+        if (!emailValue.includes("@")) {
+            emailerror.textContent = "please write a valid email";
+            isValid = false;
+            emailerror.classList = "red"
+        };
+        if (passwordValue.length < 8) {
+                errorPassword.textContent =" your password at least should be 8 characters !"
+                isValid= false;
+                errorPassword.classList = "red"
+        };
+
+        if (isValid) {
+            successMsg.textContent=("your account is successfully created!");
+           successMsg.classList="green";
+
+           formLogin.reset();
+        }
+        
+    });
+</script>
+</body>
+</html>
